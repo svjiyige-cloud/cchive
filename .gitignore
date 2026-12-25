@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+src-tauri/target/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/build/
+src-tauri/gen/android/app/build/
+src-tauri/gen/android/local.properties
+.claude/
+.rt-smoke.env
+packages/i18n/dist/
+
+# wrangler 本地状态（dev/dry-run 产物）
+.wrangler/
+
+# 部署凭据（CF Worker/COS/更新 manifest 写保护）——CLAUDE.md「部署凭据」节
+.env
+
+# MCP 自更新发布产物/临时目录
+mcp/release/
+mcp/.release-*/

@@ -1,0 +1,39 @@
+{
+	"name": "@unified-service/cchive-mcp",
+	"version": "0.2.5",
+	"description": "MCP server for CCHive — Claude Code session browser, multi-device dispatch and remote follow-up",
+	"type": "module",
+	"engines": {
+		"node": ">=20"
+	},
+	"bin": {
+		"cchive-mcp": "dist/index.js"
+	},
+	"files": [
+		"dist",
+		"src",
+		"README.md"
+	],
+	"scripts": {
+		"build": "tsc",
+		"check": "tsc --noEmit",
+		"smoke": "node scripts/smoke.mjs"
+	},
+	"keywords": [
+		"mcp",
+		"mcp-server",
+		"cchive",
+		"claude-code",
+		"session-browser"
+	],
+	"license": "MIT",
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.1",
+		"zod": "^4.6.5"
+	},
+	"devDependencies": {
+		"@types/node": "^24.10.0",
+		"esbuild": "^0.25.12",
+		"typescript": "^5.9.3"
+	}
+}

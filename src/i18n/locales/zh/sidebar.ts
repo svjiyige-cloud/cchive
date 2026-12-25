@@ -1,0 +1,43 @@
+import type { Dict } from "../../types";
+
+/** 侧栏域：搜索、三点菜单、空态、最近活跃伴生区 */
+const sidebar: Dict = {
+	"sidebar.searchWithTotal": (p) => `搜索 ${p.total} 个会话…`,
+	"sidebar.search": "搜索会话…",
+	"sidebar.activeOnly": "只看运行中的会话",
+	"sidebar.externalOnly": "只看终端打开的会话（ghostty 里 p 命令等）",
+	"sidebar.collapseAll": "全部折叠",
+	"sidebar.expandAll": "全部展开",
+	"sidebar.multiSelect": "多选目录",
+	"sidebar.globalSearch": "全局搜索",
+	"sidebar.recallCloud": "从云端拉会话",
+	"sidebar.cloudDirect": "外出工作台",
+	"sidebar.cloudDirectDesc": "云端直连",
+	"sidebar.syncCloud": "同步代码到云端",
+	"sidebar.syncCloudDesc": "项目快照／GitHub",
+	"sidebar.addDir": "订阅项目目录",
+	"sidebar.importSession": "导入会话 ID",
+	"sidebar.newProject": "新建项目（{newprojKey}）",
+	"sidebar.toggleTheme": "切换主题",
+	"sidebar.hide": "收起侧栏（{key}）",
+	"sidebar.show": "展开侧栏（{key}）",
+	"sidebar.noMatch": "没有匹配的会话",
+	"sidebar.noSessions": "没有会话",
+	"sidebar.noMatchRecentBelow": (p) => `没有匹配的运行中会话——${p.n} 条非活跃命中在下方`,
+	"sidebar.noMatchArchivedBelow": (p) => `没有匹配的会话——${p.n} 条命中在下方归档区`,
+	"sidebar.emptyTitle": "还没有订阅任何会话",
+	"sidebar.emptyRemote": "在 Mac 桌面端订阅项目目录或新建项目，这里同步显示",
+	// 空态本地提示为图标混排：lead + <Plus/> + 段1 + <FolderPlus/> + 段2
+	"sidebar.emptyLocalLead": "点右上角",
+	"sidebar.emptyLocalNew": "按描述新建项目，或",
+	"sidebar.emptyLocalSub": "订阅已有目录并勾选会话",
+	"sidebar.subscribeDir": "订阅目录",
+	"sidebar.recentActive": "最近活跃（已停止）",
+	"sidebar.inactiveMatches": "非活跃命中",
+	"sidebar.groupByProject": "按项目分组",
+	"sidebar.sortByTime": "按时间排序",
+	"sidebar.hideRouter": "隐藏系统会话（判定＋派发＋任务书）",
+	"sidebar.showRouter": "显示系统会话",
+	"sidebar.hiddenRouter": (p) => `已隐藏 ${p.n} 个系统会话`,
+};
+export default sidebar;

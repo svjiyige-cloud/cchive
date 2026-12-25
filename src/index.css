@@ -1,0 +1,389 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue",
+		Hiragino Sans GB, "PingFang SC", "Microsoft YaHei", sans-serif;
+	--font-mono:
+		ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
+		"Liberation Mono", monospace;
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+}
+
+:root {
+	--background: oklch(0.988 0.001 106);
+	--foreground: oklch(0.185 0.001 106);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.185 0.001 106);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.185 0.001 106);
+	--primary: oklch(0.216 0.001 106);
+	--primary-foreground: oklch(0.985 0.001 106);
+	--secondary: oklch(0.962 0.001 106);
+	--secondary-foreground: oklch(0.216 0.001 106);
+	--muted: oklch(0.962 0.001 106);
+	--muted-foreground: oklch(0.534 0.012 96);
+	--accent: oklch(0.955 0.002 96);
+	--accent-foreground: oklch(0.216 0.001 106);
+	--destructive: oklch(0.58 0.22 27);
+	/* 断连横幅等 destructive 底上的前景：必须显式给白——缺失时文字回落
+	 * 继承的 foreground（浅色模式＝黑），红底黑字即此 bug（2026-10-14） */
+	--destructive-foreground: oklch(0.985 0 0);
+	--border: oklch(0.913 0.001 106);
+	--input: oklch(0.913 0.001 106);
+	--ring: oklch(0.708 0.001 106);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.972 0.001 106);
+	--sidebar-foreground: oklch(0.185 0.001 106);
+	--sidebar-primary: oklch(0.216 0.001 106);
+	--sidebar-primary-foreground: oklch(0.985 0.001 106);
+	--sidebar-accent: oklch(0.94 0.002 96);
+	--sidebar-accent-foreground: oklch(0.216 0.001 106);
+	--sidebar-border: oklch(0.9 0.001 106);
+	--sidebar-ring: oklch(0.708 0.001 106);
+}
+
+.dark {
+	--background: oklch(0.155 0.001 285);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.278 0.005 285);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--destructive-foreground: oklch(0.985 0 0);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--sidebar: oklch(0.185 0.002 285);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.922 0 0);
+	--sidebar-primary-foreground: oklch(0.205 0 0);
+	--sidebar-accent: oklch(0.25 0.004 285);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 8%);
+	--sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	html,
+	body,
+	#root {
+		height: 100%;
+	}
+	body {
+		@apply bg-background text-foreground font-sans antialiased overflow-hidden;
+	}
+	/* Tailwind v4 preflight 把 button cursor 设为 default，桌面 app 统一 pointer；
+	   button 的 UA 默认 text-align:center 也很反直觉，统一左对齐 */
+	button:not(:disabled),
+	[role="button"],
+	summary {
+		cursor: pointer;
+	}
+	button {
+		text-align: left;
+	}
+	/* 按压感由各组件 hover 背景加深承担；不用 transform——
+	   WKWebView 上批量 transform 会强制合成层，是闪黑的头号嫌疑 */
+	/* 桌面 app 细滚动条 */
+	*::-webkit-scrollbar {
+		width: 8px;
+		height: 8px;
+	}
+	*::-webkit-scrollbar-thumb {
+		background: color-mix(in oklab, var(--foreground) 18%, transparent);
+		border-radius: 999px;
+		border: 2px solid transparent;
+		background-clip: content-box;
+	}
+	*::-webkit-scrollbar-track {
+		background: transparent;
+	}
+}
+
+/* markdown 消息体 */
+/* CSS 原生虚拟化行：DOM 常驻（滚动中结构恒定）但视口外跳过布局/渲染。
+   contain-intrinsic-size 的 auto 前缀：渲染过的行记住实测高度（滚回来不跳），
+   未渲染行用 160px 预估（混合 process 摘要行 24px 与消息行 100~400px 的均值） */
+@utility cc-cv-row {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 160px;
+}
+
+@utility cc-md {
+	& p {
+		margin: 0.375rem 0;
+		line-height: 1.7;
+	}
+	& p:first-child {
+		margin-top: 0;
+	}
+	& p:last-child {
+		margin-bottom: 0;
+	}
+	& h1,
+	& h2,
+	& h3,
+	& h4 {
+		font-weight: 600;
+		margin: 1rem 0 0.375rem;
+		line-height: 1.4;
+	}
+	& h1 {
+		font-size: 1.15rem;
+	}
+	& h2 {
+		font-size: 1.05rem;
+	}
+	& h3 {
+		font-size: 1rem;
+	}
+	& ul,
+	& ol {
+		margin: 0.375rem 0;
+		padding-inline-start: 1.4rem;
+	}
+	& ul {
+		list-style: disc;
+	}
+	& ol {
+		list-style: decimal;
+	}
+	& li {
+		margin: 0.2rem 0;
+	}
+	& code {
+		font-family: var(--font-mono);
+		font-size: 0.85em;
+		background: color-mix(in oklab, var(--foreground) 7%, transparent);
+		padding: 0.15em 0.4em;
+		border-radius: 6px;
+	}
+	/* 消息正文代码块画布：浅色模式浅底融主题（深底在浅色界面里突兀），
+	   深色模式保持终端深底；带 .cc-tool-raw 标记的工具块展开原文除外——
+	   它们贴 muted/border 色系自行着色，否则两主题下都会被盖成一整块纯黑 */
+	--cc-code-bg: oklch(0.965 0.006 260);
+	--cc-code-fg: oklch(0.25 0.01 260);
+	--cc-code-dim: oklch(0.5 0.01 260 / 0.85);
+	& pre:not(.cc-tool-raw) {
+		background: var(--cc-code-bg);
+		color: var(--cc-code-fg);
+		border-radius: 12px;
+		padding: 0.85rem 1rem;
+		overflow-x: auto;
+		margin: 0.5rem 0;
+		font-size: 0.8rem;
+		line-height: 1.6;
+	}
+	/* MarkdownCode 新结构：pre 退化为透明壳，深底/圆角/滚动全部内收到 .cc-code */
+	& pre:not(.cc-tool-raw):has(> .cc-code) {
+		background: none;
+		padding: 0;
+		border-radius: 0;
+		overflow: visible;
+	}
+	& .cc-code {
+		background: var(--cc-code-bg);
+		color: var(--cc-code-fg);
+		border-radius: 12px;
+		margin: 0.5rem 0;
+	}
+	& .cc-code-head {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.35rem 0.65rem 0.15rem;
+		/* 头部复制按钮：颜色从画布前景派生（两主题随 --cc-code-fg 走） */
+		& button {
+			color: var(--cc-code-dim);
+		}
+		& button:hover {
+			background: color-mix(in oklab, var(--cc-code-fg) 8%, transparent);
+			color: var(--cc-code-fg);
+		}
+	}
+	& .cc-code-lang {
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 0.05em;
+		color: var(--cc-code-dim);
+		text-transform: uppercase;
+	}
+	& .cc-code-scroll {
+		overflow-x: auto;
+		padding: 0.55rem 1rem 0.85rem;
+		font-size: 0.8rem;
+		line-height: 1.6;
+	}
+	& pre code {
+		background: none;
+		padding: 0;
+		font-size: inherit;
+	}
+	& blockquote {
+		border-inline-start: 2px solid var(--border);
+		padding-inline-start: 0.85rem;
+		margin: 0.5rem 0;
+		color: var(--muted-foreground);
+	}
+	& a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	/* 圆润表格：外层圆角描边替代满格细线，内部只留横向行分隔 */
+	& table {
+		border-collapse: separate;
+		border-spacing: 0;
+		margin: 0.5rem 0;
+		font-size: 0.85rem;
+		display: block;
+		/* 块级化默认撑满父容器，内容不够宽时右侧留大片空白；收缩贴合 + 超宽压回可滚动 */
+		width: fit-content;
+		max-width: 100%;
+		overflow-x: auto;
+		border: 1px solid var(--border);
+		border-radius: 10px;
+	}
+	& th,
+	& td {
+		padding: 0.45rem 0.85rem;
+		text-align: left;
+		border-bottom: 1px solid var(--border);
+	}
+	& tr:last-child td {
+		border-bottom: none;
+	}
+	& th {
+		background: var(--muted);
+		font-weight: 500;
+	}
+	& hr {
+		border: none;
+		border-top: 1px solid var(--border);
+		margin: 0.75rem 0;
+	}
+	& img {
+		max-width: 100%;
+		border-radius: 8px;
+	}
+}
+.dark .cc-md {
+	--cc-code-bg: oklch(0.16 0.01 260);
+	--cc-code-fg: oklch(0.92 0 0);
+	--cc-code-dim: rgba(255, 255, 255, 0.4);
+}
+
+/* 活跃绿点大波纹：扩散 3.2 倍 + 渐隐（比 tailwind animate-ping 的 2 倍更有存在感） */
+@keyframes cc-ping {
+	0% {
+		transform: scale(1);
+		opacity: 0.7;
+	}
+	75%,
+	100% {
+		transform: scale(3.2);
+		opacity: 0;
+	}
+}
+.cc-ping {
+	animation: cc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* 打字指示点 */
+@keyframes cc-bounce {
+	0%,
+	80%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.4;
+	}
+	40% {
+		transform: translateY(-3px);
+		opacity: 1;
+	}
+}
+.cc-dot {
+	animation: cc-bounce 1.2s infinite ease-in-out;
+}
+.cc-dot:nth-child(2) {
+	animation-delay: 0.15s;
+}
+.cc-dot:nth-child(3) {
+	animation-delay: 0.3s;
+}
+
+/* ── 触摸设备（移动端 WebView）适配：hover 显隐失效 ──
+ * opacity-0/group-hover 的操作按钮在无 hover 环境永久隐形（会话复制、组头
+ * 操作等），hover:none 下常显关键操作（.touch-keep）；纯 hover 占位/装饰
+ * 性元素隐藏让位（.touch-hide）。桌面 hover 环境不受影响 */
+@media (hover: none) {
+	.touch-keep {
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+	.touch-hide {
+		display: none !important;
+	}
+}
+
+/* ── 移动端单栏色统一：状态栏融入 ──
+ * edge-to-edge 透窗下状态栏区露出根容器 bg-background，而移动端单栏
+ * 主体铺的是 --sidebar（比 --background 深一档）——状态栏与主体差 5/255
+ * 的色差隐约可见（2026-10-14 像素采样实锤：251 vs 246）。单栏导航下
+ * sidebar 即全屏主体，与 background 同色无损；桌面端（宽屏）不生效。 */
+@media (max-width: 768px) {
+	:root {
+		--sidebar: var(--background);
+	}
+}
+
+.image-loading {
+	background: linear-gradient(100deg, #9296a122 35%, #9296a14f 50%, #9296a122 65%) 100% 0 / 220% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.image-loading { animation: image-shimmer 1.4s linear infinite; }
+}
+@keyframes image-shimmer { to { background-position: -100% 0; } }

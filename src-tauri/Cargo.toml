@@ -1,0 +1,61 @@
+[package]
+name = "cchive"
+version = "0.2.1"
+description = "Claude Code session browser & light launcher"
+edition = "2021"
+
+[lib]
+name = "cchive_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "time", "sync", "macros", "rt-multi-thread", "net"] }
+tiny_http = "0.12.0"
+futures-util = { version = "0.3", default-features = false }
+# unified-realtime 客户端（多设备协调层用）：来自维护者的私有 registry（registry 名
+# `unkey`，源配置不在公开快照里）。
+unified-realtime = { version = "0.2.2", registry = "unkey" }
+# lan_ip 枚举物理接口 IPv4（UDP connect 惯用法被 TUN 劫持返回 198.18.0.1 假地址）
+if-addrs = "0.13"
+tauri-plugin-notification = "2"
+# 外链交系统浏览器（openlink.rs：聊天 markdown 链接不许顶掉 WebView）
+tauri-plugin-opener = "2"
+notify = "8"
+# 全平台 HTTP 客户端（webfetch.rs http_json：WebView fetch 受 CORS/后台冻结双
+# 重限制，manifest 检查/discover/announce 出网统一下沉；原 Android 专供 APK 下载）
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "blocking", "json", "stream"] }
+sha2 = "0.10"
+# 会话委托/回拉：jsonl+memory 的跨设备传输载荷
+base64 = "0.22"
+
+
+# 桌面专属 feature 与依赖：tray-icon 不支持 Android（Cargo 按目标合并同 crate 的 features）；
+# updater 插件同因——Android 应用内更新走自制链路（manifest android.url + APK 安装器，
+# 见 mobile_ipc.rs），桌面 updater 插件只在桌面目标编译
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-updater = "2"
+# 集成终端：PTY 未经 Android 验证，随桌面目标一起门控
+portable-pty = "0.9"
+tauri-plugin-global-shortcut = "2"
+# 开机自启（macOS Login Items）：LaunchAgent 注册/查询，偏好层见 autostart.rs
+tauri-plugin-autostart = "2"
+
+# NSWindow 原生背景（启动首帧色）：wry 的 set_background_color 只碰 WKWebView，
+# titlebar/窗口本体要经 AppKit 直设
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-app-kit = "0.3"
+# NSRect/NSPoint/NSSize 几何类型（winframe 原子 setFrame）＋ msg_send 宏
+objc2-foundation = "0.3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

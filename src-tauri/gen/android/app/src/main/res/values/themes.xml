@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.cchive" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- edge-to-edge 照搬 collector 路线（2026-10-14 真机教训：不透明
+            windowBackground 在部分 ROM 深色下不生效，状态栏恒白割裂）——
+            窗口全透明，状态栏/导航栏区域直接透 WebView 内容（body 背景即
+            状态栏背景，真正融为一体）；内容避让由前端 env(safe-area-inset-*)
+            处理（viewport-fit=cover），键盘避让由 MainActivity 的 ime inset
+            padding 处理。状态栏图标色 MainActivity 运行时设置。 -->
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- 扫码页：相机取景常配暗色窗框——实体不透明（不继承应用的透明主题，
+         否则取景框区域会透出下层 Activity）。宿主是普通 Activity（非
+         AppCompat），基座用 framework Material -->
+    <style name="ScanTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

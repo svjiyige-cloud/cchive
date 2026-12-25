@@ -1,0 +1,51 @@
+{
+	"name": "@unified-service/i18n",
+	"version": "0.1.0",
+	"description": "轻量通用 i18n：字典注入 + 语言检测链 + 跨窗广播 + React 绑定（core 框架无关，react 子入口）",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./react": {
+			"types": "./dist/react.d.ts",
+			"default": "./dist/react.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"files": [
+		"dist",
+		"README.md",
+		"CHANGELOG.md"
+	],
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"check-types": "tsc -p tsconfig.json --noEmit",
+		"prepublishOnly": "tsc -p tsconfig.json"
+	},
+	"keywords": [
+		"i18n",
+		"internationalization",
+		"translation",
+		"react",
+		"typescript",
+		"zero-dependency"
+	],
+	"license": "MIT",
+	"peerDependencies": {
+		"react": ">=18"
+	},
+	"peerDependenciesMeta": {
+		"react": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.0",
+		"typescript": "~6.0.2"
+	}
+}

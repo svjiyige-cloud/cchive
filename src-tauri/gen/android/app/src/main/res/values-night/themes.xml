@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.cchive" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 深色版同浅色（窗口全透明，透 WebView 内容）；图标亮色由
+            MainActivity.applyWindowChrome 运行时设置（translucent 主题在部分
+            ROM 上 DayNight 判定失效，collector 同款双保险） -->
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

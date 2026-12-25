@@ -1,0 +1,43 @@
+import type { Dict } from "../../types";
+
+/** Sidebar domain: search, three-dot menu, empty states, recent-active section */
+const sidebar: Dict = {
+	"sidebar.searchWithTotal": (p) => `Search ${p.total} chats…`,
+	"sidebar.search": "Search chats…",
+	"sidebar.activeOnly": "Show only running chats",
+	"sidebar.externalOnly": "Show only terminal-launched chats (p command in ghosty etc.)",
+	"sidebar.collapseAll": "Collapse all",
+	"sidebar.expandAll": "Expand all",
+	"sidebar.multiSelect": "Select directories",
+	"sidebar.globalSearch": "Global search",
+	"sidebar.recallCloud": "Pull chats from cloud",
+	"sidebar.cloudDirect": "Remote workspace",
+	"sidebar.cloudDirectDesc": "Direct cloud connection",
+	"sidebar.syncCloud": "Sync code to cloud",
+	"sidebar.syncCloudDesc": "Snapshot / GitHub",
+	"sidebar.addDir": "Subscribe to project directory",
+	"sidebar.importSession": "Import chat ID",
+	"sidebar.newProject": "New project ({newprojKey})",
+	"sidebar.toggleTheme": "Toggle theme",
+	"sidebar.hide": "Hide sidebar ({key})",
+	"sidebar.show": "Show sidebar ({key})",
+	"sidebar.noMatch": "No matching chats",
+	"sidebar.noSessions": "No chats",
+	"sidebar.noMatchRecentBelow": (p) => `No running chats match — ${p.n} inactive matches below`,
+	"sidebar.noMatchArchivedBelow": (p) => `No chats match — ${p.n} in Archived below`,
+	"sidebar.emptyTitle": "No chats subscribed yet",
+	"sidebar.emptyRemote": "Subscribe a project directory or create a project on the Mac desktop; it shows up here",
+	// Local empty state mixes icons inline: lead + <Plus/> + seg1 + <FolderPlus/> + seg2
+	"sidebar.emptyLocalLead": "Click",
+	"sidebar.emptyLocalNew": "in the top-right corner to create a project, or",
+	"sidebar.emptyLocalSub": "to subscribe an existing directory and pick chats",
+	"sidebar.subscribeDir": "Subscribe directory",
+	"sidebar.recentActive": "Recently active (stopped)",
+	"sidebar.inactiveMatches": "Inactive matches",
+	"sidebar.groupByProject": "Group by project",
+	"sidebar.sortByTime": "Sort by time",
+	"sidebar.hideRouter": "Hide system chats (judge + dispatch + taskbook)",
+	"sidebar.showRouter": "Show system chats",
+	"sidebar.hiddenRouter": (p) => `${p.n} system chats hidden`,
+};
+export default sidebar;

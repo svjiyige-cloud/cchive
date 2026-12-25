@@ -1,0 +1,75 @@
+import type { Dict } from "../../types";
+
+/** Composer domain: placeholders, orphan/external banners, queue, edit mode, slash completion, shortcut row */
+const composer: Dict = {
+	"composer.device": "Run on",
+	"composer.local": "Local",
+	"composer.provider": "Provider · Restarts session process",
+	"composer.switchProvider": "Changing provider restarts the process after the current turn",
+	"composer.noProviders": "Add a provider in Settings",
+	"composer.custom": "Custom",
+	"composer.invalidModel": "Enter a valid model ID",
+	"composer.searchModel": "Search or enter model ID",
+	"composer.phNew": "Describe a task or type / for commands…",
+	"composer.attach": "Add images",
+	"composer.commands": "Commands",
+	"composer.level.low": "Low",
+	"composer.level.medium": "Medium",
+	"composer.level.high": "High",
+	"composer.level.xhigh": "Extra high",
+	"composer.level.max": "Max",
+	"composer.level.ultra": "Ultra",
+	"composer.level.persistent": "Persistent",
+	"composer.model": "Model",
+	"composer.defaultModel": "Default model",
+	"composer.effort": "Reasoning effort",
+	"composer.defaultEffort": "Default effort",
+	// Built-in slash command descriptions (SLASH_COMMANDS desc holds keys)
+	"composer.cmd.clear": "Clear context and start fresh",
+	"composer.cmd.compact": "Compact history to free context",
+	"composer.cmd.rewind": "Rewind to an earlier point or code state",
+	"composer.cmd.cost": "Show usage and spend for this chat",
+	"composer.cmd.help": "List commands and usage",
+	// Orphan banner (wide/narrow; bold "note" assembled in JSX: lead + <b>note</b> + tail)
+	"composer.orphanNarrowLead": "Background process running · sends become a",
+	"composer.orphanFullLead": "Leftover background process still running · auto-sleeps when done · sends are inserted as a",
+	"composer.orphanFullTail": "",
+	// External activity banner
+	"composer.activeNarrowLead": "External chat running · sends become a",
+	"composer.activeFullLead": "External chat running · sends are inserted as a",
+	"composer.activeFullTail": "(no new process, it is not disturbed)",
+	"composer.leaveMsg": "note",
+	"composer.stop": "Stop",
+	"composer.stopBg": "Stop background process",
+	// Pending queue
+	"composer.sendAll": "Insert all ({n})",
+	"composer.sendAllTitle": "Merge all pending messages into one, separated by \"--\", and send now (wakes the process)",
+	"composer.queued": "⏳ Pending",
+	"composer.removeQueued": "Remove pending",
+	// Image attachments (paste)
+	"composer.removeImage": "Remove this image",
+	"composer.imageOnly": "[ image ]",
+	// Edit mode
+	"composer.editingNarrow": "Editing message",
+	"composer.editingInterrupt": " · submitting interrupts first",
+	"composer.editing": "Editing last message · Esc to cancel",
+	"composer.editingInterruptFull": " (submitting interrupts the current generation)",
+	// Slash completion popup
+	"composer.slashHeader": "Commands / Skills · ↑↓ navigate · Tab/↵ complete · Esc close",
+	"composer.slashCmdGroup": "Commands",
+	"composer.slashSkillGroup": "Skills",
+	"composer.slashBuiltin": "built-in",
+	"composer.slashProject": "project",
+	"composer.slashGlobal": "global",
+	// Placeholder and buttons
+	"composer.phEdit": "Edit and resend (rewinds to before this message)",
+	"composer.phGenerating": "Generating…",
+	"composer.phSend": "Send to {title}…",
+	"composer.editResendInterrupt": "Interrupt and resend",
+	"composer.editResend": "Rewind and resend",
+	"composer.stopBtn": "Stop (terminate process)",
+	"composer.send": "Send",
+	"composer.newline": "New line",
+	"composer.autoWake": "First send starts the selected agent · auto-sleeps after 5 min idle",
+};
+export default composer;

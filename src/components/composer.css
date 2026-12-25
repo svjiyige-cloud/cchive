@@ -1,0 +1,112 @@
+.task-composer {
+	container-type: inline-size;
+	padding: 11px;
+	border: 1px solid rgb(31 45 70 / 14%);
+	border-radius: 19px;
+	background: linear-gradient(160deg, white, #f8f9fb);
+	box-shadow: 0 3px 12px #1923380a, inset 0 1px #ffffff80;
+}
+.dark .task-composer {
+	background: linear-gradient(150deg, #23252a, #1c1d21 78%);
+	border-color: #ffffff20;
+	box-shadow: inset 0 1px #ffffff08, 0 6px 22px #0002;
+}
+.task-composer:focus-within { border-color: #7196c77a; }
+.task-composer.is-editing { border-color: #d49a45; }
+.task-composer textarea { caret-color: #489bff; }
+.composer-tools, .composer-choice, .composer-attach, .composer-option {
+	display: flex;
+	align-items: center;
+}
+.composer-tools { gap: 2px; margin-top: 6px; }
+.composer-attach, .composer-choice {
+	flex-shrink: 0;
+	height: 31px;
+	padding-inline: 8px;
+	border-radius: 8px;
+	gap: 6px;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: color-mix(in srgb, var(--foreground) 88%, transparent);
+}
+.choice-device, .composer-attach { color: color-mix(in srgb, var(--foreground) 68%, transparent); }
+.choice-device { margin-right: auto; max-width: 132px; }
+.choice-model, .choice-provider { min-width: 0; flex-shrink: 1; max-width: 205px; }
+.choice-model { font-variant-numeric: tabular-nums; }
+.choice-agent + .choice-model { margin-left: 1px; }
+.composer-attach:hover, button.composer-choice:hover, .composer-choice[aria-expanded="true"] {
+	background: color-mix(in srgb, var(--foreground) 8%, transparent);
+	color: var(--foreground);
+}
+.composer-choice[aria-expanded="true"] .choice-chevron { transform: rotate(180deg); }
+.composer-choice:focus-visible, .composer-attach:focus-visible { outline: 2px solid #388bdf; }
+.composer-action { flex-shrink: 0; margin-left: 10px; }
+.composer-tools:not(:has(.choice-device)) .composer-action { margin-left: auto; }
+.composer-action .composer-send {
+	background: linear-gradient(#409aff, #1579ef);
+	color: white;
+	box-shadow: inset 0 1px #ffffff55, 0 2px 5px #0067da27;
+}
+.composer-action .composer-send:hover { filter: brightness(1.09); }
+.composer-action .composer-send:disabled {
+	opacity: 1;
+	background: color-mix(in srgb, var(--foreground) 11%, transparent);
+	color: color-mix(in srgb, var(--foreground) 45%, transparent);
+	box-shadow: inset 0 1px #ffffff0c;
+}
+.composer-menu {
+	display: flex;
+	flex-direction: column;
+	max-width: var(--available-width);
+	max-height: min(360px, var(--available-height));
+	padding: 5px;
+	border-radius: 14px;
+	border: 1px solid #10182820;
+	color: var(--foreground);
+	background: #fffffff5;
+	box-shadow: 0 12px 38px #12192c1c, 0 2px 6px #14233d10;
+	outline: none;
+	backdrop-filter: blur(24px) saturate(160%);
+	font-size: 13px;
+	transform-origin: var(--transform-origin);
+}
+.dark .composer-menu {
+	background: #2a2c31f5;
+	border-color: #ffffff24;
+	box-shadow: 0 14px 34px #0006, 0 2px 6px #0003, inset 0 1px #ffffff08;
+}
+.composer-option {
+	min-height: 33px;
+	padding-inline: 10px;
+	gap: 9px;
+	border-radius: 8px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+.composer-option.is-active { background: color-mix(in srgb, var(--foreground) 7%, transparent); }
+.composer-option.is-active[aria-selected=true] { background: #348dff21; }
+@container (max-width: 560px) {
+	.composer-choice, .composer-attach { padding-inline: 6px; gap: 4px; }
+	.choice-device { max-width: 85px; }
+	.composer-action { margin-left: 3px; }
+}
+@container (max-width: 470px) {
+	.choice-device .choice-text, .choice-agent .choice-text { display: none; }
+	.choice-agent { margin-left: 4px; }
+	.choice-model { font-size: 12px; }
+	.choice-effort .choice-text { max-width: 44px; }
+}
+@container (max-width: 365px) {
+	.composer-choice, .composer-attach { padding-inline: 5px; }
+	.choice-chevron { display: none; }
+	.choice-effort .choice-text { max-width: 28px; }
+}
+@container (max-width: 300px) {
+	.choice-effort .choice-text { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+	.composer-choice, .composer-attach, .task-composer { transition: background-color .14s, border-color .14s; }
+	.composer-menu { transition: opacity .1s, transform .12s; }
+	.composer-menu[data-starting-style] { opacity: 0; transform: scale(.98); }
+	.composer-menu[data-ending-style] { opacity: 0; }
+}

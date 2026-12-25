@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+		<title>CCHive</title>
+		<script>
+			// 提前应用主题，避免闪烁；默认跟随系统
+			try {
+				const t = localStorage.getItem("cchive-theme");
+				if (t === "dark" || ((t === null || t === "system") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+					document.documentElement.classList.add("dark");
+				}
+			} catch {}
+		</script>
+		<style>
+			/* 外部 CSS 加载前的底色兜底（暗色下避免白闪）——与主题 token 同色 */
+			html,
+			body {
+				background: #fbfbfa;
+			}
+			html.dark,
+			html.dark body {
+				background: #0c0c0d;
+			}
+			/* React 挂载前的启动占位：会话背景色 + 居中转圈，首帧即渲染（内联，不依赖外部 CSS） */
+			.cchive-boot-spin {
+				width: 26px;
+				height: 26px;
+				border-radius: 50%;
+				border: 2.5px solid rgba(128, 124, 113, 0.25);
+				border-top-color: rgba(128, 124, 113, 0.75);
+				animation: cchive-boot-rot 0.8s linear infinite;
+			}
+			@keyframes cchive-boot-rot {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div id="root">
+			<div
+				style="position: fixed; inset: 0; display: flex; align-items: center; justify-content: center"
+			>
+				<div class="cchive-boot-spin"></div>
+			</div>
+		</div>
+		<script type="module" src="/src/main.tsx"></script>
+	</body>
+</html>

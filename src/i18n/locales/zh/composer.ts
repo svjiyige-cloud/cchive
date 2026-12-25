@@ -1,0 +1,75 @@
+import type { Dict } from "../../types";
+
+/** 输入域：占位符、孤儿/外部活跃提示条、待发队列、编辑态、斜杠补全、快捷键行 */
+const composer: Dict = {
+	"composer.device": "执行设备",
+	"composer.local": "本机",
+	"composer.provider": "模型渠道 · 切换将重启会话进程",
+	"composer.switchProvider": "切换渠道会重启会话进程，生成中会等到本轮结束",
+	"composer.noProviders": "请先在设置中添加渠道",
+	"composer.custom": "自定义",
+	"composer.invalidModel": "请输入有效的模型 ID",
+	"composer.searchModel": "搜索或输入模型 ID",
+	"composer.phNew": "描述任务，输入 / 查看指令…",
+	"composer.attach": "添加图片",
+	"composer.commands": "指令",
+	"composer.level.low": "低",
+	"composer.level.medium": "中",
+	"composer.level.high": "高",
+	"composer.level.xhigh": "很高",
+	"composer.level.max": "最大",
+	"composer.level.ultra": "极高",
+	"composer.level.persistent": "持续",
+	"composer.model": "模型",
+	"composer.defaultModel": "默认模型",
+	"composer.effort": "推理强度",
+	"composer.defaultEffort": "默认强度",
+	// 内置斜杠命令描述（SLASH_COMMANDS 的 desc 存 key，渲染处翻译）
+	"composer.cmd.clear": "清空上下文，开启全新会话",
+	"composer.cmd.compact": "压缩对话历史，释放上下文空间",
+	"composer.cmd.rewind": "回退到之前的对话或代码状态",
+	"composer.cmd.cost": "查看本会话用量与花费",
+	"composer.cmd.help": "查看命令与用法列表",
+	// 孤儿进程提示（宽/窄两档；「留言」加粗由 JSX 组装：lead + <b>留言</b> + tail）
+	"composer.orphanNarrowLead": "后台进程运行中 · 发送将",
+	"composer.orphanFullLead": "后台遗留进程仍在运行 · 完成后自动休眠 · 发送将以",
+	"composer.orphanFullTail": "插入",
+	// 外部活跃提示（同上拆法）
+	"composer.activeNarrowLead": "外部会话运行中 · 发送将",
+	"composer.activeFullLead": "外部会话运行中 · 发送将以",
+	"composer.activeFullTail": "插入记录（不开新进程，不打扰它）",
+	"composer.leaveMsg": "留言",
+	"composer.stop": "停止",
+	"composer.stopBg": "停止后台进程",
+	// 待发队列
+	"composer.sendAll": "全部插入（{n}）",
+	"composer.sendAllTitle": "全部待发消息以「--」分隔合并成一条立即发送（唤醒进程）",
+	"composer.queued": "⏳ 待发",
+	"composer.removeQueued": "移除待发",
+	// 图片附件（粘贴）
+	"composer.removeImage": "移除这张图",
+	"composer.imageOnly": "[ 图片 ]",
+	// 编辑态
+	"composer.editingNarrow": "正在编辑消息",
+	"composer.editingInterrupt": " · 提交会先中断",
+	"composer.editing": "正在编辑上一条消息 · Esc 取消",
+	"composer.editingInterruptFull": "（提交会先中断当前生成）",
+	// 斜杠补全弹层
+	"composer.slashHeader": "命令／Skill · ↑↓ 选择 · Tab／↵ 补全 · Esc 关闭",
+	"composer.slashCmdGroup": "命令",
+	"composer.slashSkillGroup": "Skill",
+	"composer.slashBuiltin": "内置",
+	"composer.slashProject": "项目",
+	"composer.slashGlobal": "全局",
+	// 输入框占位与按钮
+	"composer.phEdit": "修改后重发（回退到这条消息之前）",
+	"composer.phGenerating": "正在生成…",
+	"composer.phSend": "发到 {title}…",
+	"composer.editResendInterrupt": "中断当前生成并重发",
+	"composer.editResend": "回退重发",
+	"composer.stopBtn": "停止（终止进程）",
+	"composer.send": "发送",
+	"composer.newline": "换行",
+	"composer.autoWake": "首次发送会自动启动所选 Agent · 5 分钟无活动自动休眠",
+};
+export default composer;
